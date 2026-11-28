@@ -27,7 +27,7 @@ Use the lab's `cuda` conda environment for local CUDA and Numba work. Start Trit
 - **Study.** Read PMPP §§3.1–3.3, revisit masking in Tutorial 1, and complete Triton Puzzles 3–6.
 - **Practice.** Map a 2D launch grid onto rectangular matrix addition. Test a single row, a single column, and shapes where both dimensions leave partial tiles. Implement row-wise broadcasting and a 3×3 image blur in Triton. Extend one kernel to accept explicit input strides and test transposed and sliced views. Derive the grid, pointer offsets, and masks from a given shape and strides.
 
-### Week 4 · Coalescing, tiling, and bandwidth
+### [Week 4 · Coalescing, tiling, and bandwidth](week4/README.md)
 
 - **Study.** Read PMPP §§5.1–5.5 and §6.1 and NVIDIA's [matrix transpose article](https://developer.nvidia.com/blog/efficient-matrix-transpose-cuda-cc/).
 - **Practice.** Implement a tiled transpose in Triton. Vary tile dimensions, compare against contiguous copy, and use effective bandwidth to explain how the access patterns affect performance.

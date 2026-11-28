@@ -40,6 +40,24 @@ python -B check.py row_broadcast
 python -B check.py image_blur
 ```
 
-The starter kernels need their TODOs filled in before they pass. The checker uses PyTorch references and includes single-row and single-column inputs, exact tiles, partial tiles, and non-square tiles. The matrix addition check includes transposed and sliced inputs. The blur check includes a constant image and a 3×3 hand-checkable example. In a supported GPU environment with CUDA-enabled PyTorch, clear `TRITON_INTERPRET` and pass `--device cuda`.
+The checker uses PyTorch references and includes single-row and single-column inputs, exact tiles, partial tiles, and non-square tiles. The matrix addition check includes transposed and sliced inputs. The blur check includes a constant image and a 3×3 hand-checkable example. In a supported GPU environment with CUDA-enabled PyTorch, clear `TRITON_INTERPRET` and pass `--device cuda`.
 
-Before moving on, explain how the grid, offsets, and masks change when you transpose an input. Save your check results and compare tile shapes on a supported GPU if available.
+For inputs with the same logical shape, the grid and boundary masks stay the same whether the storage is contiguous, transposed, or sliced. Only the input address calculation changes. Each input uses `row * stride_row + col * stride_col`. If the logical shape also changes, recalculate the grid and mask for the new height and width.
+
+## Results
+
+| Kernel | PyTorch reference checks on CPU | Direct CUDA checks |
+| --- | ---: | ---: |
+| Matrix addition | 36 passed | 36 passed |
+| Row broadcasting | 12 passed | 12 passed |
+| Box blur | 16 passed | 16 passed |
+
+For a contiguous FP32 input of shape `1025 × 2049`, these are the median timings per launch on the GTX 1660 Ti. Triton 3.8 compiled to `sm_75` and the CUDA driver launched the compiled kernels with four warps per program. CUDA events measured seven batches of 25 launches per configuration after warm-up, with allocation and copies outside the timed region.
+
+| Kernel | `8 × 16` tile | `16 × 8` tile |
+| --- | ---: | ---: |
+| Matrix addition | 0.140 ms | 0.148 ms |
+| Row broadcasting | 0.090 ms | 0.096 ms |
+| Box blur | 0.098 ms | 0.172 ms |
+
+The wider tile was faster in this run, with the largest difference in the blur. The tile shape changes which columns a program accesses together. Profiling memory transactions would help determine how much of the difference comes from that access pattern. The [Week 4 lab](../week4/README.md) continues with a copy and transpose comparison.

@@ -14,7 +14,13 @@
 
 ## 2. Complete Triton Puzzles 1–2
 
-Open the upstream notebook in Colab and run its setup cells. The notebook uses an interpreter for puzzle checks and includes a visualization dependency. The standalone checks below run directly in the local `cuda` environment. [Triton Puzzles notebook](https://github.com/gpu-mode/Triton-Puzzles/blob/main/Triton-Puzzles.ipynb) · [Open in Colab](https://colab.research.google.com/github/gpu-mode/Triton-Puzzles/blob/main/Triton-Puzzles.ipynb)
+The lab includes the [Triton Puzzles notebook](../Triton-Puzzles/Triton-Puzzles.ipynb) as a Git submodule. In a fresh clone, run this from the repository root to fetch it:
+
+```powershell
+git submodule update --init -- gpu-programming-lab/Triton-Puzzles
+```
+
+For the notebook's visualizations, run the setup cells in Colab or in a compatible Linux environment such as WSL. The notebook uses a CPU interpreter for the puzzle checks. The standalone checks below run directly in the Windows `cuda` environment. [Open in Colab](https://colab.research.google.com/github/gpu-mode/Triton-Puzzles/blob/main/Triton-Puzzles.ipynb) · [Visualization setup](https://github.com/Deep-Learning-Profiling-Tools/tilelens#installation-of-tilelens)
 
 - [ ] **1. Constant Add.** Load, add, and store a vector that fits exactly into one tile.
 - [ ] **2. Constant Add Block.** Distribute the work over multiple programs. Mask the last tile's loads and stores to cover only valid offsets.

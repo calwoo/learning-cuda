@@ -1,3 +1,6 @@
 [submodule "gpu-programming-lab/GPU-Puzzles"]
 	path = gpu-programming-lab/GPU-Puzzles
 	url = https://github.com/srush/GPU-Puzzles.git
+[submodule "gpu-programming-lab/Triton-Puzzles"]
+	path = gpu-programming-lab/Triton-Puzzles
+	url = https://github.com/gpu-mode/Triton-Puzzles.git

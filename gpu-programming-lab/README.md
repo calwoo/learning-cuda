@@ -22,7 +22,7 @@ Use the lab's `cuda` conda environment for local CUDA and Numba work. Start Trit
 - **Study.** Watch GPU MODE lecture 14 and work through [Triton Tutorial 1](https://triton-lang.org/main/getting-started/tutorials/01-vector-add.html). Complete Triton Puzzles 1–2.
 - **Practice.** Write masked vector addition and fused `y = alpha * x + b` with `triton.jit`. Compare tile sizes 128, 256, 512, and 1024 on lengths that include partial tiles. Explain how a Triton program instance relates to a CUDA thread block.
 
-### Week 3 · Multidimensional tensors and addressing
+### [Week 3 · Multidimensional tensors and addressing](week3/README.md)
 
 - **Study.** Read PMPP §§3.1–3.3, revisit masking in Tutorial 1, and complete Triton Puzzles 3–6.
 - **Practice.** Map a 2D launch grid onto rectangular matrix addition. Test a single row, a single column, and shapes where both dimensions leave partial tiles. Implement row-wise broadcasting and a 3×3 image blur in Triton. Extend one kernel to accept explicit input strides and test transposed and sliced views. Derive the grid, pointer offsets, and masks from a given shape and strides.
